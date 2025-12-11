@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matplotlib子图与布局练习 - 全新可视化页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #343a40;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .image-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-info {
+            padding: 20px;
+        }
+        
+        .image-info h3 {
+            font-size: 1.3rem;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .image-info p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .image-info {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Matplotlib子图与布局练习</h1>
+            <h2>数据可视化展示</h2>
+        </header>
+        
+        <div class="gallery">
+            <div class="image-card">
+                <img src="exercise1.png" alt="练习1: plt.subplot() 基础">
+                <div class="image-info">
+                    <h3>练习1: plt.subplot() 基础</h3>
+                    <p>使用plt.subplot()在2x1布局中分别绘制条形图和折线图，展示智能手表和蓝牙耳机的季度销量数据。</p>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <img src="exercise2.png" alt="练习2: plt.subplots() 与坐标轴共享">
+                <div class="image-info">
+                    <h3>练习2: plt.subplots() 与坐标轴共享</h3>
+                    <p>使用plt.subplots()创建1x2布局并共享Y轴，对比不同社交平台的男性和女性用户比例。</p>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <img src="exercise3.png" alt="练习3: plt.subplot2grid() 非对称布局">
+                <div class="image-info">
+                    <h3>练习3: plt.subplot2grid() 非对称布局</h3>
+                    <p>使用plt.subplot2grid()创建非对称网格布局，展示网站流量来源和月度访问量数据。</p>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <img src="exercise4.png" alt="练习4: ax.twiny() 双坐标轴">
+                <div class="image-info">
+                    <h3>练习4: ax.twiny() 双坐标轴</h3>
+                    <p>使用ax.twiny()在同一图表中展示不同尺度的数据，包括股票月度价格与成交量。</p>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <img src="exercise5.png" alt="练习5: GridSpec 自定义布局">
+                <div class="image-info">
+                    <h3>练习5: GridSpec 自定义布局</h3>
+                    <p>使用GridSpec创建灵活的2x2布局，展示大学年度招生情况和各学院招生人数。</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Matplotlib子图与布局练习 | 数据可视化展示页面</p>
+        </footer>
+    </div>
+</body>
+</html>
